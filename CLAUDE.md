@@ -30,11 +30,11 @@ CLAUDE.md, "Following the siblings").
 
 Console: the runtime's (`h`) and esp32oric's: `k <n>` tap matrix key n
 (row * 8 + column: 32 SPACE, 61 RETURN), `K <n> 0|1`, `T <text>` (`\n`
-RETURN; leading spaces dropped), `N` the button underneath (NMI), `W`
-rewind the tape. A `T` while the last one is still being typed is dropped
-(the core's `oric_type()` refuses it; the console still says ok): a key
-takes 5 frames, 0.1 s, so wait for a long line (a SAVE sent 3 s after a
-30-character line was lost).
+RETURN; leading spaces dropped; after what's still being typed, a key
+every 5 frames), `N` the button underneath (NMI), `W` rewind the tape.
+Until 2026-11-29 a `T` while the last one was still being typed was
+dropped (a SAVE sent 3 s after a 30-character line was lost); the core
+queues it now.
 
 The web API's drives count from 1: 1 Tape, 2 A:, 3 B:. `/api/new?size=`
 makes a blank: 1 a tape (an empty `.tap`), 537856 a disk of 2 x 42 tracks,
