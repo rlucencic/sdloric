@@ -142,7 +142,8 @@ media are remembered across starts. `build/sdloric --help` lists the options.
 
 Keyboard, by position (the Atmos's layout is a US one's): Tab and Esc are ESC, Ctrl is CTRL,
 Alt is FUNCT, Backspace and Delete are DEL, the cursor keys are the Oric's; Caps Lock switches
-BASIC's CAPS (CTRL-T); F12 or Pause is the button underneath.
+BASIC's CAPS (CTRL-T); F12 or Pause is the button underneath. A gamepad gives keys: the d-pad or
+the left stick the cursor keys, A and X SPACE, B, Y and Start RETURN, Back ESC.
 
 ## How it works
 
