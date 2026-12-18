@@ -6,7 +6,7 @@
 # The Oric itself is esp32oric's (../esp32oric/components/oric, platform
 # independent), the runtime sdlemu's (../sdlemu), the 6502 esp32emu's
 # (../esp32emu): all four cloned side by side.
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.21)
 project(sdloric C)
 
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -36,6 +36,7 @@ target_include_directories(sdloric PRIVATE
 # ORIC_HOST_HOOK)
 sdlemu_add_cores(sdloric m6502)
 target_link_libraries(sdloric PRIVATE sdlemu)
-target_compile_options(sdloric PRIVATE -Wall -Wextra -Wno-unused-parameter -Wno-unused-result)
+sdlemu_runtime_dlls(sdloric)
+sdlemu_warnings(sdloric -Wno-unused-result)
 
 install(TARGETS sdloric)
